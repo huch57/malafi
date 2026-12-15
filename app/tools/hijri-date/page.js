@@ -1,0 +1,4 @@
+import C from '@/components/HijriDate';
+import ToolShell from '@/components/ToolShell';
+export const metadata = { title: "تحويل التاريخ الهجري والميلادي | ملفّي", description: "حوّل بين التقويم الهجري (أم القرى) والميلادي." };
+export default function Page() { return <ToolShell title="تحويل التاريخ الهجري والميلادي" description="حوّل بين التقويم الهجري (أم القرى) والميلادي." steps={["اختر التاريخ.", "شاهد الناتج مباشرة."]} faqs={[{"q": "هل النتيجة دقيقة؟", "a": "تعتمد تقويم أم القرى وقد تختلف بيوم حسب رؤية الهلال."}]} enText={{"title": "Hijri / Gregorian converter", "description": "Convert between the Hijri (Umm al-Qura) and Gregorian calendars.", "steps": ["Pick a date.", "See the result instantly."], "faqs": [{"q": "Is it exact?", "a": "It uses Umm al-Qura; it may differ by a day from moon sighting."}]}}><C/></ToolShell>; }

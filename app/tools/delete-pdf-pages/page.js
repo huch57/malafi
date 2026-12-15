@@ -1,0 +1,4 @@
+import C from '@/components/PdfEdit';
+import ToolShell from '@/components/ToolShell';
+export const metadata = { title: "حذف صفحات من PDF | ملفّي", description: "احذف الصفحات غير المطلوبة واحفظ الباقي." };
+export default function Page() { return <ToolShell title="حذف صفحات من PDF" description="احذف الصفحات غير المطلوبة واحفظ الباقي." steps={["اختر ملف PDF.", "اكتب الصفحات المراد حذفها، مثل 2,4-6.", "حمّل الملف الجديد."]} faqs={[{"q": "هل يتأثر الملف الأصلي؟", "a": "لا، ينتج ملف جديد ولا يتغير ملفك."}]} enText={{"title": "Delete PDF pages", "description": "Remove unwanted pages and keep the rest.", "steps": ["Choose a PDF.", "Enter pages to delete, e.g. 2,4-6.", "Download the new file."], "faqs": [{"q": "Is my original file changed?", "a": "No, a new file is created."}]}}><C mode="delete-pdf-pages"/></ToolShell>; }

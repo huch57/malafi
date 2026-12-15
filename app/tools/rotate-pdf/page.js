@@ -1,0 +1,4 @@
+import C from '@/components/PdfEdit';
+import ToolShell from '@/components/ToolShell';
+export const metadata = { title: "تدوير صفحات PDF | ملفّي", description: "دوّر كل الصفحات أو صفحات محددة 90° أو 180°." };
+export default function Page() { return <ToolShell title="تدوير صفحات PDF" description="دوّر كل الصفحات أو صفحات محددة 90° أو 180°." steps={["اختر ملف PDF.", "اختر الزاوية والصفحات (أو اتركها فارغة للكل).", "حمّل الملف المدوّر."]} faqs={[{"q": "هل يتغير محتوى الملف؟", "a": "لا، يتغير اتجاه عرض الصفحات فقط."}]} enText={{"title": "Rotate PDF", "description": "Rotate all or selected pages by 90° or 180°.", "steps": ["Choose a PDF.", "Pick the angle and pages (or leave empty for all).", "Download the rotated file."], "faqs": [{"q": "Does the content change?", "a": "No, only the page orientation changes."}]}}><C mode="rotate-pdf"/></ToolShell>; }

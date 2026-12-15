@@ -1,0 +1,4 @@
+import C from '@/components/PdfEdit';
+import ToolShell from '@/components/ToolShell';
+export const metadata = { title: "علامة مائية على PDF | ملفّي", description: "أضف نصاً مائلاً شفافاً على كل الصفحات." };
+export default function Page() { return <ToolShell title="علامة مائية على PDF" description="أضف نصاً مائلاً شفافاً على كل الصفحات." steps={["اختر ملف PDF.", "اكتب نص العلامة (عربي أو لاتيني).", "حمّل الملف."]} faqs={[{"q": "هل أضيف علامة بالعربي؟", "a": "نعم. النص العربي يُرسم كصورة شفافة داخل الصفحة، فلا يمكن تحديده كنص."}]} enText={{"title": "PDF watermark", "description": "Add a diagonal translucent text to every page.", "steps": ["Choose a PDF.", "Type the watermark (Arabic or Latin).", "Download the file."], "faqs": [{"q": "Can I use Arabic text?", "a": "Yes. Arabic text is drawn as a translucent image, so it is not selectable text."}]}}><C mode="pdf-watermark"/></ToolShell>; }

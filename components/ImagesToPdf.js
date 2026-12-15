@@ -1,0 +1,16 @@
+'use client';
+import { useState } from 'react';
+import { PDFDocument } from 'pdf-lib';
+import { UploadCloud, Download, X } from 'lucide-react';
+import { toast } from 'sonner';
+import { useDropzone } from 'react-dropzone';
+import { downloadBlob, validateImageFile } from '@/lib/pdf-utils';
+import { usePreferences } from './PreferencesProvider';
+
+export default function ImagesToPdf() {
+  const { language } = usePreferences(); const en = language === 'en';
+  const [files, setFiles] = useState([]); const [busy, setBusy] = useState(false);
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({ accept: { 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'] }, onDrop: (accepted, rejected) => { if (rejected.length) toast.error(en ? 'Only JPG and PNG images are supported.' : 'تُقبل صور JPG وPNG فقط.'); try { accepted.forEach(validateImageFile); setFiles((old) => [...old, ...accepted].slice(0, 30)); } catch (e) { toast.error(e.message); } } });
+  const create = async () => { if (!files.length) return toast.error(en ? 'Add at least one image.' : 'أضف صورة واحدة على الأقل.'); if (files.reduce((s, f) => s + f.size, 0) > 100 * 1024 * 1024) return toast.error(en ? 'Total size exceeds 100 MB.' : 'الحجم الإجمالي يتجاوز 100 MB.'); setBusy(true); try { const pdf = await PDFDocument.create(); for (const file of files) { const bytes = await file.arrayBuffer(); const image = file.type === 'image/png' ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes); const page = pdf.addPage([image.width, image.height]); page.drawImage(image, { x: 0, y: 0, width: image.width, height: image.height }); } downloadBlob(new Blob([await pdf.save()], { type: 'application/pdf' }), 'malafi-images.pdf'); toast.success(en ? 'Images converted to PDF.' : 'تم تحويل الصور إلى PDF.'); } catch { toast.error(en ? 'Could not convert one of the images. Try another file.' : 'تعذر تحويل إحدى الصور. جرّب ملفاً آخر.'); } finally { setBusy(false); } };
+  return <div className="space-y-4"><div {...getRootProps()} className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center ${isDragActive ? 'border-cyan bg-cyan/10' : 'border-line bg-panel'}`}><input {...getInputProps()}/><UploadCloud className="mx-auto mb-2 text-cyan" size={34}/><p className="font-bold">{en ? "Drop images here or click to browse" : "اسحب الصور هنا أو اضغط للاختيار"}</p><p className="mt-1 text-sm text-muted">{en ? "PNG and JPG — up to 30 images" : "PNG وJPG — حتى 30 صورة"}</p></div>{files.map((f, i) => <div key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3"><span className="min-w-0 flex-1 truncate text-sm" dir="ltr">{f.name}</span><span className="text-xs text-muted">{Math.ceil(f.size / 1024)} KB</span><button onClick={() => setFiles((old) => old.filter((_, n) => n !== i))} aria-label={en ? "Remove image" : "حذف الصورة"}><X size={18}/></button></div>)}<button onClick={create} disabled={!files.length || busy} className="flex items-center gap-2 rounded-xl bg-brand px-5 py-3 font-medium disabled:opacity-50"><Download size={18}/>{busy ? en ? 'Converting…' : 'جارٍ التحويل…' : en ? 'Convert and download PDF' : 'تحويل وتحميل PDF'}</button><p className="text-xs text-muted">{en ? "Images are added to the PDF in the order selected." : "ترتيب الصور في الملف يتبع ترتيب إضافتها."}</p></div>;
+}

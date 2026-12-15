@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; --color-ink:#0A0F1E; --color-panel:#111A2E; --color-line:#22304A; --color-muted:#A5B2C9; --color-text:#F1F5F9; }
+:root.light { color-scheme: light; --color-ink:#F5F8FC; --color-panel:#FFFFFF; --color-line:#D7E0EC; --color-muted:#53647D; --color-text:#142033; }
+html { scroll-behavior:smooth; }
+body { @apply min-h-screen antialiased; background:var(--color-ink); color:var(--color-text); font-family:Tahoma,Arial,system-ui,sans-serif; }
+.bg-ink\/95 { background-color:color-mix(in srgb,var(--color-ink) 95%,transparent); }
+.bg-ink\/90 { background-color:color-mix(in srgb,var(--color-ink) 90%,transparent); }
+.text-slate-100 { color:var(--color-text); }
+:focus-visible { outline:3px solid #22d3ee; outline-offset:3px; }
+button,a,input,summary { -webkit-tap-highlight-color:transparent; }
+button:disabled { cursor:not-allowed; }
+.light .text-white { color:#142033; }
+.light .hover\:text-white:hover { color:#142033; }
+.light .bg-panel\/50 { background-color:#EDF2F8; }
+@media(max-width:375px){h1{overflow-wrap:anywhere}.container,.mx-auto{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

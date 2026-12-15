@@ -1,0 +1,4 @@
+import C from '@/components/PdfToText';
+import ToolShell from '@/components/ToolShell';
+export const metadata = { title: "PDF إلى نص (TXT) | ملفّي", description: "استخرج النص من ملفات PDF القابلة للتحديد." };
+export default function Page() { return <ToolShell title="PDF إلى نص (TXT)" description="استخرج النص من ملفات PDF القابلة للتحديد." steps={["اختر ملف PDF.", "انتظر الاستخراج.", "يُحمّل ملف TXT تلقائياً."]} faqs={[{"q": "لماذا ملفي طلع فاضي؟", "a": "الملفات الممسوحة ضوئياً صور وتحتاج OCR وهو غير متوفر بعد."}]} enText={{"title": "PDF to TXT", "description": "Extract text from PDFs that contain selectable text.", "steps": ["Choose a PDF.", "Wait for extraction.", "A TXT file downloads automatically."], "faqs": [{"q": "Why is my result empty?", "a": "Scanned PDFs are images and need OCR, which is not available yet."}]}}><C/></ToolShell>; }

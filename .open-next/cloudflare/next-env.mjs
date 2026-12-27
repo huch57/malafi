@@ -1,0 +1,3 @@
+export const production = {"RESEND_API_KEY":"","CONTACT_TO_EMAIL":"webmalafi@gmail.com","CONTACT_FROM_EMAIL":"Malafi <onboarding@resend.dev>","NEXT_PUBLIC_SITE_URL":"http://localhost:3000","NEXT_PUBLIC_SUPABASE_URL":"https://tijvgyxmloidldgktpmu.supabase.co","NEXT_PUBLIC_SUPABASE_ANON_KEY":"sb_publishable_2rETZunRaJQMSG7v38JHEA_-XL_CB1E"};
+export const development = {"RESEND_API_KEY":"","CONTACT_TO_EMAIL":"webmalafi@gmail.com","CONTACT_FROM_EMAIL":"Malafi <onboarding@resend.dev>","NEXT_PUBLIC_SITE_URL":"http://localhost:3000","NEXT_PUBLIC_SUPABASE_URL":"https://tijvgyxmloidldgktpmu.supabase.co","NEXT_PUBLIC_SUPABASE_ANON_KEY":"sb_publishable_2rETZunRaJQMSG7v38JHEA_-XL_CB1E"};
+export const test = {};
